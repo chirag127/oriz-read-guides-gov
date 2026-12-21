@@ -1,0 +1,11 @@
+{
+  "topic": "gov",
+  "name": "Government and law",
+  "summary": "IDs and documents, schemes, consumer rights, RTI and NRI life.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning"
+  }
+}

@@ -7,19 +7,19 @@ interface Props {
   title?: string;
 }
 const STYLES = {
-  info: { box: 'border-sky-600/40 bg-sky-50 dark:bg-sky-950/40', icon: Info },
-  warning: { box: 'border-amber-600/50 bg-amber-50 dark:bg-amber-950/40', icon: TriangleAlert },
-  danger: { box: 'border-red-600/50 bg-red-50 dark:bg-red-950/40', icon: CircleAlert },
-  tip: { box: 'border-emerald-600/40 bg-emerald-50 dark:bg-emerald-950/40', icon: Lightbulb },
+  info: { icon: Info, label: 'Note' },
+  warning: { icon: TriangleAlert, label: 'Warning' },
+  danger: { icon: CircleAlert, label: 'Important' },
+  tip: { icon: Lightbulb, label: 'Tip' },
 } as const;
 const { type = 'info', title } = Astro.props;
 const style = STYLES[(type in STYLES ? type : 'info') as keyof typeof STYLES];
 const Icon = style.icon;
 ---
 
-<Alert role="note" className={`not-prose my-6 border-l-4 p-4 text-base leading-relaxed text-foreground ${style.box}`}>
+<Alert role="note" className="not-prose my-6 min-w-0 border-l-4 bg-muted p-4 text-base leading-relaxed text-foreground">
   <Icon aria-hidden="true" />
-  <AlertTitle className={title ? 'text-base font-semibold' : 'sr-only'}>{title ?? 'Note'}</AlertTitle>
+  <AlertTitle className="text-base font-semibold">{title ?? style.label}</AlertTitle>
   <AlertDescription className="col-start-2 text-base text-foreground [&_a]:font-medium [&_p]:m-0 [&_ul]:list-disc [&_ul]:pl-5">
     <slot />
   </AlertDescription>

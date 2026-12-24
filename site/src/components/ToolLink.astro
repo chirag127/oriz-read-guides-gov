@@ -13,10 +13,10 @@ const { app, tool, label } = Astro.props;
 const target = resolveTool(app, tool);
 ---
 
-<a href={target.href} class="not-prose my-3 block rounded-xl text-base no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-  <Card size="sm" className="transition-colors hover:bg-muted">
+<a href={target.href} class="not-prose my-3 block min-w-0 rounded-lg text-base no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+  <Card size="sm" className="transition-colors hover:bg-muted motion-reduce:transition-none">
     <CardContent className="flex-row items-center gap-3">
-      <span class="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground">
+      <span class="grid size-9 shrink-0 place-items-center rounded-md bg-muted text-foreground">
         <Wrench className="size-4" aria-hidden="true" />
       </span>
       <span class="min-w-0 flex-1">

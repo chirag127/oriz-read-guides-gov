@@ -19,7 +19,7 @@ interface Props {
 }
 const { title, description, crumbs, posts, page, totalPages, pageHref, heading = 'Guides' } = Astro.props;
 const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
-const linkClass = 'min-w-10 text-base';
+const linkClass = 'min-w-11 rounded-[0.5rem] text-base';
 ---
 
 <Breadcrumbs items={crumbs} />
@@ -34,14 +34,14 @@ const linkClass = 'min-w-10 text-base';
 </ul>
 {totalPages > 1 && (
   <nav aria-label="Pagination" class="mt-8 flex flex-wrap items-center gap-2">
-    {page > 1 && <Button asChild variant="outline" size="lg" className={linkClass}><a href={withBase(pageHref(page - 1))} rel="prev">Previous</a></Button>}
+    {page > 1 && <Button asChild variant="ghost" size="lg" className={linkClass}><a href={withBase(pageHref(page - 1))} rel="prev">Previous</a></Button>}
     {pages.map((n) =>
       n === page ? (
-        <Button asChild size="lg" className={linkClass}><span aria-current="page">{n}</span></Button>
+        <Button asChild variant="ghost" size="lg" className={`${linkClass} bg-muted`}><span aria-current="page">{n}</span></Button>
       ) : (
-        <Button asChild variant="outline" size="lg" className={linkClass}><a href={withBase(pageHref(n))}>{n}</a></Button>
+        <Button asChild variant="ghost" size="lg" className={linkClass}><a href={withBase(pageHref(n))}>{n}</a></Button>
       ),
     )}
-    {page < totalPages && <Button asChild variant="outline" size="lg" className={linkClass}><a href={withBase(pageHref(page + 1))} rel="next">Next</a></Button>}
+    {page < totalPages && <Button asChild variant="ghost" size="lg" className={linkClass}><a href={withBase(pageHref(page + 1))} rel="next">Next</a></Button>}
   </nav>
 )}

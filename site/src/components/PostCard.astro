@@ -13,14 +13,14 @@ interface Props {
 const { post, compact = false } = Astro.props;
 ---
 
-<Card size="sm" className="group relative h-full gap-0 transition-colors hover:bg-muted">
+<Card size="sm" className="group relative min-w-0 h-full gap-0 transition-colors hover:bg-muted focus-within:ring-2 focus-within:ring-ring motion-reduce:transition-none">
   <CardContent className="h-full gap-0">
     <p class="text-sm text-muted-foreground">
       {post.type === 'pillar' && <Badge className="mr-2 align-middle">Pillar guide</Badge>}
       {categoryTitle(post.category)} · {subcategoryTitle(post.category, post.subcategory)}
     </p>
     <h3 class="mt-2 text-lg font-semibold leading-snug">
-      <a href={withBase(postHref(post.slug))} class="after:absolute after:inset-0 focus-visible:outline-none group-focus-within:underline">{post.title}</a>
+      <a href={withBase(postHref(post.slug))} class="after:absolute after:inset-0 group-focus-within:underline">{post.title}</a>
     </h3>
     {!compact && <p class="mt-2 line-clamp-3 text-sm text-muted-foreground">{post.description}</p>}
     <p class="mt-auto pt-3 text-sm text-muted-foreground">Updated {formatDate(post.updated)} · {post.readingMinutes} min read</p>

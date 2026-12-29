@@ -1,6 +1,6 @@
 // Mermaid diagram: the static HTML shows the diagram source; mermaid loads only when the diagram scrolls
 // near the viewport and replaces it with an SVG (securityLevel "strict").
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
+import { Card, CardContent } from '@chirag127/oriz-ui/card';
 import { useEffect, useId, useRef, useState } from 'react';
 
 interface MermaidProps {

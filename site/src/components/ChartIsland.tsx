@@ -1,6 +1,6 @@
 // Lazy chart: the static HTML has the title, a data table and the source. recharts loads only when the
 // chart scrolls near the viewport, so it never counts toward the first-load JS budget.
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
+import { Card, CardContent } from '@chirag127/oriz-ui/card';
 import { useEffect, useId, useRef, useState } from 'react';
 
 type Recharts = typeof import('recharts');

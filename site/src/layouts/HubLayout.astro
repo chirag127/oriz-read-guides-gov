@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import HubSidebar from '../components/HubSidebar.astro';
 import { activeTaxonomy } from '../lib/posts';
 import { PUBLIC_ENV, SITE, SITE_URL, withBase } from '../lib/site';
@@ -48,7 +48,8 @@ const guide = {
   siteUrl={SITE_URL}
   jsonLd={jsonLd}
   noindex={noindex}
-  name="Oriz Gov & Law"
+  name="Oriz"
+  footer={{ name: "Oriz Gov & Law", blurb: "Sourced guides on Indian government services, the law and NRI life. General information, not legal advice.", home: { label: 'Oriz home', href: 'https://oriz.in/' }, legal: [{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }], license: 'MIT', sourceHref: 'https://github.com/chirag127', copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under ` }}
   homeHref={withBase('/')}
   badge="GOV"
   section="Gov & Law"
